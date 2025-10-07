@@ -1,0 +1,193 @@
+<div class="min-h-screen bg-bg text-textMain">
+  <div class="mx-auto max-w-[1278px] px-4 md:px-6 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-[220px_minmax(0,1fr)] gap-[72px]">
+      <aside class="h-fit hidden md:block bg-bgSoft rounded-lg">
+        <nav class="relative border border-gray-600">
+          <img src="assets/BottomLeft.png" class="absolute bottom-0 left-0 w-[26px] h-[20px]" />
+          <img src="assets/BottomRight.png" class="absolute bottom-0 right-0 w-[26px] h-[26px]" />
+          <img src="assets/TopLeft.png" class="absolute top-0 left-0 w-[17px] h-[26px]" />
+          <img src="assets/TopRight.png" class="absolute top-0 right-0 w-[17px] h-[26px]" />
+
+          <ul class="space-y-1">
+            <li *ngFor="let n of nav" class="border-b border-b-gray-600">
+              <a
+                href="#"
+                (click)="setTab(n.id, $event)"
+                [class.bg-[#312442]]="isActive(n.id)"
+                [class.text-textMain]="isActive(n.id)"
+                class="block p-[12px_16px] font-semibold text-[16px] leading-[133%] text-textDim hover:text-textMain hover:bg-white/5 rounded transition-colors duration-200"
+              >
+                {{ n.label }}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="w-full">
+        <ng-container [ngSwitch]="activeTab">
+          <section *ngSwitchCase="'terms'">
+            <h1
+              class="font-extrabold text-[32px] leading-[120%] tracking-[-0.02em] mb-6 md:text-[48px]"
+            >
+              Terms and Conditions
+            </h1>
+            <div *ngFor="let g of groups" [attr.id]="g.id" class="mb-8">
+              <h2
+                class="font-extrabold text-[#7E93A8] text-[20px] leading-[120%] tracking-[-0.02em] capitalize mb-5 md:text-[24px]"
+              >
+                {{ g.title }}
+              </h2>
+              <div class="space-y-2">
+                <div
+                  *ngFor="let p of g.panels; let pi = index"
+                  class="overflow-hidden transition-all duration-200 bg-no-repeat bg-[position:top_left] bg-[size:cover]"
+                  [style.backgroundImage]="isOpen(p.id) ? 'url(assets/Corners.png)' : 'none'"
+                  [class.bg-bgPanel]="!isOpen(p.id)"
+                  [class.bg-[#5C5380]]="isOpen(p.id)"
+                  [ngClass]="{ 'border-[3px] border-[rgba(244,143,107,1)]': isOpen(p.id) }"
+                >
+                  <button
+                    (click)="toggle(p.id)"
+                    class="relative w-full flex items-center justify-between p-5 text-left border-divider/60 hover:bg-white/5"
+                  >
+                    <img
+                      *ngIf="!isOpen(p.id)"
+                      src="assets/TopLeftBlock.png"
+                      class="absolute top-[6px] left-[6px] w-[23px] h-[16px]"
+                    />
+                    <img
+                      *ngIf="!isOpen(p.id)"
+                      src="assets/BottomRightBlock.png"
+                      class="absolute bottom-[6px] right-[6px] w-[23px] h-[16px]"
+                    />
+                    <span
+                      class="font-extrabold text-[20px] leading-[120%] tracking-[0em] align-middle capitalize"
+                      >{{ p.title }}</span
+                    >
+                    <img
+                      src="assets/Plus.png"
+                      alt="toggle"
+                      class="w-4 h-4 transition-transform duration-300"
+                      [class.rotate-45]="isOpen(p.id)"
+                    />
+                  </button>
+                  <div
+                    class="grid transition-[grid-template-rows] duration-200"
+                    [style.gridTemplateRows]="isOpen(p.id) ? '1fr' : '0fr'"
+                  >
+                    <div class="min-h-0 overflow-hidden">
+                      <div class="px-4 py-3 text-textDim">
+                        <ng-container *ngIf="p.items?.length; else empty">
+                          <p
+                            class="font-normal text-white not-italic text-[16px] leading-[133%] tracking-[0em] align-middle mb-4"
+                          >
+                            We've made registering at our casino as easy as possible so you don't
+                            have to go through any hassles and formalities. Registering takes only a
+                            few seconds and then you can start enjoying many bonuses and offers at.
+                          </p>
+                          <ol class="m-0 p-0 space-y-2">
+                            <li
+                              *ngFor="let it of p.items; let i = index"
+                              class="flex text-[#7E93A8] gap-3 border-b border-white/10 pb-2 last:border-0"
+                            >
+                              <span
+                                class="font-semibold text-[16px] leading-[100%] tracking-[0em] align-middle"
+                                >1.{{ i + 1 }}</span
+                              >
+                              <span
+                                class="font-normal text-white text-[14px] leading-[133%] tracking-[0em] align-middle"
+                                >{{ it.text }}</span
+                              >
+                            </li>
+                          </ol>
+                        </ng-container>
+                        <ng-template #empty>
+                          <p class="opacity-80">Content for “{{ p.title }}” goes here.</p>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- PRIVACY -->
+          <section *ngSwitchCase="'privacy'">
+            <h1 class="font-extrabold text-[32px] leading-[120%] tracking-[-0.02em] mb-6 md:text-[48px]">
+              Privacy Policy
+            </h1>
+            <p class="text-[16px] leading-[150%] opacity-80">
+              This is a placeholder for Privacy Policy content.
+            </p>
+          </section>
+
+          <section *ngSwitchCase="'rg'">
+            <h1 class="font-extrabold text-[32px] leading-[120%] tracking-[-0.02em] mb-6 md:text-[48px]">
+              Responsible Gaming
+            </h1>
+
+            <div
+              class="font-normal not-italic text-[16px] leading-[133%] tracking-[0em] align-middle mb-8"
+            >
+              <p>
+                We at Service believe that gambling should be fun and free of harm and only done for
+                entertainment purposes. Before you start playing at Service, it is very important to
+                understand that gambling should never be viewed as a source of any kind of income or
+                recipe to pay off your debts. We strongly recommend you to keep track of how much
+                time you spend playing casino games and how much money you can afford yourself to
+                spend on them. Although recommendations stated above might seem obvious for some of
+                you, there are still certain percentages of players who lose control over such
+                things when playing. If you think you might be one of those players and gambling has
+                negative impact on your life or life of your family and friends, we can suggest you
+                one of the following things: You can always contact our support department at
+                support@service.com and ask to terminate your Service account for a certain period
+                of time. After that we will take necessary measures to completely block you from our
+                site and block any promotional emails that you might have been receiving from our
+                casino before. Please contact the customer support team if you want to set a
+                personal cooling-off period. You can also seek for help from professionals who deal
+                with gambling problems: Gamblers Anonymous, GamCare, Gambling Therapy.
+              </p>
+            </div>
+
+            <h3 class="font-extrabold not-italic text-[20px] leading-[120%] tracking-[0em] mb-4">
+              Complaints Resolution Procedure
+            </h3>
+
+            <div class="relative bg-[#3D2D52] px-6 py-5 overflow-hidden">
+              <p
+                class="font-normal not-italic text-[16px] leading-[133%] tracking-[0em] align-middle"
+              >
+                You may contact our customer Support Service Team by email:
+                <span class="font-semibold text-[#F4E02B]">support@service.com</span>.
+              </p>
+            </div>
+          </section>
+
+          <section *ngSwitchCase="'bonus'">
+            <h1 class="font-extrabold text-[32px] leading-[120%] tracking-[-0.02em] mb-6 md:text-[48px]">
+              Bonus Terms
+            </h1>
+            <p class="text-[16px] leading-[150%] opacity-80">
+              Bonus terms and conditions will be placed here…
+            </p>
+          </section>
+
+          <section *ngSwitchCase="'contacts'">
+            <h1 class="font-extrabold text-[32px] leading-[120%] tracking-[-0.02em] mb-6 md:text-[48px]">
+              Contact Us
+            </h1>
+            <p class="text-[16px] leading-[150%] opacity-80">
+              You may contact our Support Service Team by email:
+              <span class="font-semibold">support@service.com</span>.
+            </p>
+          </section>
+
+          <section *ngSwitchDefault>
+            <h1 class="font-extrabold text-[32px]">Nothing selected</h1>
+          </section>
+        </ng-container>
+      </main>
+    </div>
+  </div>
+</div>
